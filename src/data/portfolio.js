@@ -20,23 +20,6 @@ export const PORTFOLIO_PROJECTS = [
       "Hola SOTEID, vi el proyecto WLC Estudio en su portafolio y me interesa cotizar una aplicación o sitio similar.",
   },
   {
-    id: "episo-dios",
-    badge: "Sitio web cultural interactivo",
-    client: "Semilla de Sol Arte Escénico · Tuxpan, Ver.",
-    title: "Episo-Dios en el tiempo",
-    summary:
-      "Sitio web oficial de la obra teatral con experiencia inmersiva: sinopsis, elenco interactivo, calendario actualizado de funciones y mapa de sedes en Tuxpan, Veracruz.",
-    highlights: [
-      "Elenco interactivo y calendario de funciones claro",
-      "Mapa de sedes integrado para orientar asistentes",
-      "Diseño editorial de alto contraste y carga rápida",
-    ],
-    liveUrl: "https://episo-dios-web.vercel.app",
-    domainLabel: "episo-dios-web.vercel.app",
-    whatsappMessage:
-      "Hola SOTEID, vi el sitio Episo-Dios en el tiempo en su portafolio y quiero cotizar un sitio web profesional para mi proyecto.",
-  },
-  {
     id: "memories-in-space",
     badge: "NASA Space Apps Challenge 2026",
     client: "Equipo Nova Itsat · Proyecto Internacional",
@@ -61,5 +44,4 @@ export const REGIONAL_BRANDS = [
   "Hotel y Motel Campo Amor",
   "Cafetería Pastelería Rosa Pastel",
   "Grupo Mac Automotriz",
-  "Semilla de Sol Arte Escénico",
 ];

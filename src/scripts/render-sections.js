@@ -176,7 +176,7 @@ export function renderServices() {
 }
 
 /**
- * Renderiza los 3 proyectos reales del portafolio y la franja de marcas acompañadas.
+ * Renderiza los proyectos reales del portafolio y la franja de marcas acompañadas.
  */
 export function renderPortfolio() {
   const container = document.getElementById("portfolio-grid");

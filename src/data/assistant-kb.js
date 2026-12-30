@@ -64,13 +64,12 @@ export const ASSISTANT_INTENTS = [
       "clientes",
       "trabajos",
       "wlc",
-      "episo",
       "nasa",
       "memories",
       "experiencia",
     ],
     reply:
-      "Puedes revisar 3 proyectos reales en producción aquí mismo en la sección Portafolio:\n• WLC Estudio (app de reservaciones y panel admin).\n• Episo-Dios en el tiempo (web teatral con elenco interactivo y mapa de sedes).\n• Memories in Space (proyecto bilingüe para NASA Space Apps Challenge 2026).\n\nAdemás hemos acompañado negocios reales en Tuxpan, Veracruz como Nevería Los Reyes, Campo Amor, Rosa Pastel y Grupo Mac Automotriz.",
+      "Puedes revisar proyectos reales en producción aquí mismo en la sección Portafolio:\n• WLC Estudio (app de reservaciones y panel admin).\n• Memories in Space (proyecto bilingüe para NASA Space Apps Challenge 2026).\n\nAdemás hemos acompañado negocios reales en Tuxpan, Veracruz como Nevería Los Reyes, Campo Amor, Rosa Pastel y Grupo Mac Automotriz.",
     whatsappSuggestion:
       "Hola SOTEID, vi sus proyectos reales en el portafolio y me gustaría cotizar una solución similar.",
   },
