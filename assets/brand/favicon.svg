@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SOTEID">
+  <defs>
+    <linearGradient id="soteid-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1E36" />
+      <stop offset="100%" stop-color="#050911" />
+    </linearGradient>
+    <linearGradient id="soteid-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#C8D2E0" />
+      <stop offset="100%" stop-color="#8A9BB3" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#soteid-bg)" stroke="#D4AF5A" stroke-width="2" />
+  <path d="M43 21.5C43 17.8 39.2 15 32.5 15C25.5 15 21 18.2 21 23C21 28.4 26.2 30.1 33.2 31.6C38.1 32.6 40 33.8 40 36.6C40 39.7 36.7 41.6 31.9 41.6C27.2 41.6 24.2 39.7 23.4 36.5H18C18.8 42.9 24.1 46.5 32.1 46.5C40.4 46.5 45.5 42.6 45.5 36.2C45.5 30.5 41.4 28 33.9 26.4C28.8 25.3 26.5 24.5 26.5 22.4C26.5 20.1 29.1 19.2 32.4 19.2C36 19.2 37.8 20.5 38.2 22.3H43V21.5Z" fill="url(#soteid-silver)" />
+  <circle cx="46" cy="18" r="3" fill="#D4AF5A" />
+</svg>

@@ -1,0 +1,12 @@
+# Excluir documentación interna, reglas de agentes, pruebas y archivos de entorno del despliegue público en Vercel
+AGENTS.md
+docs/
+tests/
+.git/
+.gitignore
+.env
+.env.*
+.env.example
+*.log
+*.bak
+*.tmp

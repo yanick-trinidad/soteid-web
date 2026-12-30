@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Componente: FaqAccordion (Preguntas Frecuentes Interactivas)
+   ========================================================================== */
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.faq-item {
+  background-color: var(--color-surface-1);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.faq-item.is-open {
+  border-color: var(--color-gold-border);
+  background-color: rgba(19, 40, 71, 0.72);
+}
+
+.faq-item__heading {
+  margin: 0;
+}
+
+.faq-item__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: var(--space-5);
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-md);
+}
+
+.faq-item__trigger:hover {
+  color: var(--color-gold-hover);
+}
+
+.faq-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-gold-accent);
+  transition: transform var(--transition-base), background-color var(--transition-base);
+}
+
+.faq-item.is-open .faq-item__icon {
+  transform: rotate(45deg);
+  background-color: var(--color-gold-soft);
+  border-color: var(--color-gold-border);
+}
+
+.faq-item__panel {
+  padding: 0 var(--space-5) var(--space-5);
+  color: var(--color-text-secondary);
+}
+
+.faq-item__panel[hidden] {
+  display: none;
+}
+
+.faq-footer-cta {
+  margin-top: var(--space-8);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.faq-footer-cta a {
+  color: var(--color-gold-accent);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.faq-footer-cta a:hover {
+  color: var(--color-gold-hover);
+}

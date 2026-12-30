@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Componente: Botón Flotante de WhatsApp
+   ========================================================================== */
+
+.whatsapp-float {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3.25rem;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-1);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-elevated);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  transition:
+    transform var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-surface-2);
+  border-color: var(--color-gold-accent);
+}
+
+.whatsapp-float__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-whatsapp-bg);
+  color: var(--color-text-primary);
+}
+
+.whatsapp-float__badge svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.whatsapp-float__label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .whatsapp-float {
+    right: var(--space-6);
+    bottom: var(--space-6);
+  }
+
+  .whatsapp-float__label {
+    display: inline;
+  }
+}

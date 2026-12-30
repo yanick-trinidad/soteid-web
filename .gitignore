@@ -1,0 +1,18 @@
+# Variables de entorno locales (nunca subir secretos al repositorio)
+.env
+.env.*
+!.env.example
+
+# Carpetas de despliegue y dependencias locales (si se agregan en el futuro)
+.vercel/
+node_modules/
+dist/
+build/
+
+# Archivos temporales, logs y respaldos
+*.log
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini

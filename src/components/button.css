@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Componente: Button / WhatsAppCTA
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+.btn--primary {
+  background-color: var(--color-gold-accent);
+  color: var(--color-text-on-accent);
+  border-color: var(--color-gold-accent);
+  box-shadow: 0 8px 24px rgba(212, 175, 90, 0.22);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(212, 175, 90, 0.3);
+}
+
+.btn--secondary {
+  background-color: rgba(13, 30, 54, 0.72);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-silver-metallic);
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-gold-accent);
+  border-color: var(--color-gold-border);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-gold-soft);
+  color: var(--color-gold-hover);
+}
+
+.btn--sm {
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.btn--full {
+  width: 100%;
+}

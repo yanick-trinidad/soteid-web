@@ -1,0 +1,16 @@
+/* ==========================================================================
+   SOTEID — Hoja de Entrada Modular
+   ========================================================================== */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "../components/button.css";
+@import "../components/navbar.css";
+@import "../components/service-card.css";
+@import "../components/faq-accordion.css";
+@import "../components/floating-whatsapp.css";
+@import "../components/footer.css";
+@import "../sections/hero.css";
+@import "../sections/services.css";
+@import "../sections/process.css";
+@import "../sections/contact.css";
