@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Página: Aviso de Privacidad (privacidad.html)
+   ========================================================================== */
+
+.privacy-page {
+  padding-top: calc(var(--header-height) + var(--space-8));
+  padding-bottom: var(--space-12);
+}
+
+.privacy-card {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: var(--space-6);
+  background-color: var(--color-surface-1);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.privacy-card__updated {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.privacy-section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.privacy-section h2 {
+  font-size: var(--text-h3);
+  margin-bottom: var(--space-3);
+}
+
+.privacy-section p,
+.privacy-section li {
+  color: var(--color-text-secondary);
+}
+
+.privacy-section ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+  margin-top: var(--space-3);
+}
+
+.privacy-section a {
+  color: var(--color-gold-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-actions {
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .privacy-card {
+    padding: var(--space-8);
+  }
+}

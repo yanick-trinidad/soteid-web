@@ -8,6 +8,12 @@
   gap: var(--space-5);
 }
 
+.services-note {
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 @media (min-width: 768px) {
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

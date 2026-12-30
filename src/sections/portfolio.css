@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Sección: Portafolio Real en Producción
+   ========================================================================== */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(160deg, var(--color-surface-1) 0%, rgba(8, 21, 41, 0.94) 100%);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-gold-border);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Cabecera visual tipo navegador minimalista en producción */
+.project-card__preview {
+  position: relative;
+  padding: var(--space-4);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(212, 175, 90, 0.14), transparent 55%),
+    linear-gradient(135deg, #071324 0%, #0E2442 100%);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.project-card__browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background-color: rgba(5, 9, 17, 0.72);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.project-card__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.project-card__dots span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: rgba(184, 196, 212, 0.35);
+}
+
+.project-card__dots span:first-child {
+  background-color: var(--color-gold-accent);
+}
+
+.project-card__domain {
+  font-size: 0.75rem;
+  color: var(--color-silver-metallic);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.project-card__preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.project-card__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gold-accent);
+  background-color: var(--color-gold-soft);
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-pill);
+}
+
+.project-card__live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.project-card__live-pill::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--color-whatsapp-accent);
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-6);
+}
+
+.project-card__client {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-silver-metallic);
+  margin-bottom: var(--space-2);
+}
+
+.project-card__title {
+  margin-bottom: var(--space-3);
+}
+
+.project-card__summary {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.project-card__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.project-card__highlights li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+
+.project-card__highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--color-gold-accent);
+}
+
+.project-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+/* Franja de negocios regionales acompañados */
+.brands-strip {
+  margin-top: var(--space-8);
+  padding: var(--space-5);
+  background-color: rgba(5, 9, 17, 0.55);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.brands-strip__label {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-silver-metallic);
+  text-align: center;
+}
+
+.brands-strip__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.brands-strip__item {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-1);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+@media (min-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

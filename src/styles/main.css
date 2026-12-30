@@ -9,8 +9,12 @@
 @import "../components/service-card.css";
 @import "../components/faq-accordion.css";
 @import "../components/floating-whatsapp.css";
+@import "../components/assistant.css";
 @import "../components/footer.css";
 @import "../sections/hero.css";
 @import "../sections/services.css";
+@import "../sections/portfolio.css";
+@import "../sections/about.css";
 @import "../sections/process.css";
 @import "../sections/contact.css";
+@import "../sections/privacy.css";

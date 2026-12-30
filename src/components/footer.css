@@ -65,6 +65,16 @@
   color: var(--color-text-muted);
 }
 
+.footer-bottom a {
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-bottom a:hover {
+  color: var(--color-gold-hover);
+}
+
 @media (min-width: 640px) {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

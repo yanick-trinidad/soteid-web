@@ -60,6 +60,30 @@
   margin-bottom: var(--space-3);
 }
 
+.service-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  background-color: rgba(5, 9, 17, 0.55);
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-md);
+}
+
+.service-card__price-value {
+  font-size: 1.0625rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-gold-accent);
+}
+
+.service-card__price-note {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
 .service-card__description {
   margin-bottom: var(--space-5);
   color: var(--color-text-secondary);

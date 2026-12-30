@@ -35,12 +35,24 @@ export function isSafeWhatsAppUrl(url) {
 }
 
 /**
- * Sincroniza enlaces marcados con `data-whatsapp-key` y datos de contacto desde SITE_CONFIG.
+ * Valida que una URL externa use estrictamente HTTPS.
+ * @param {string} url
+ * @returns {boolean}
+ */
+export function isSafeHttpsUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Sincroniza enlaces de WhatsApp, Instagram y datos de contacto desde SITE_CONFIG.
  */
 export function bindSiteContactLinks() {
-  const waElements = document.querySelectorAll("[data-whatsapp-key]");
-
-  waElements.forEach((el) => {
+  document.querySelectorAll("[data-whatsapp-key]").forEach((el) => {
     const key = el.getAttribute("data-whatsapp-key");
     const message =
       SITE_CONFIG.defaultMessages[key] || SITE_CONFIG.defaultMessages.hero;
@@ -48,6 +60,14 @@ export function bindSiteContactLinks() {
 
     if (isSafeWhatsAppUrl(url)) {
       el.setAttribute("href", url);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+    }
+  });
+
+  document.querySelectorAll("[data-instagram-link]").forEach((el) => {
+    if (isSafeHttpsUrl(SITE_CONFIG.instagramUrl)) {
+      el.setAttribute("href", SITE_CONFIG.instagramUrl);
       el.setAttribute("target", "_blank");
       el.setAttribute("rel", "noopener noreferrer");
     }

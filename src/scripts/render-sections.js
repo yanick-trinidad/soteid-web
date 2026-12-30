@@ -1,6 +1,7 @@
 import { SERVICES } from "../data/services.js";
-import { PROCESS_STEPS, FAQ_ITEMS } from "../data/content.js";
-import { buildWhatsAppUrl } from "./whatsapp.js";
+import { PORTFOLIO_PROJECTS, REGIONAL_BRANDS } from "../data/portfolio.js";
+import { ABOUT_HIGHLIGHTS, PROCESS_STEPS, FAQ_ITEMS } from "../data/content.js";
+import { buildWhatsAppUrl, isSafeHttpsUrl } from "./whatsapp.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -23,9 +24,39 @@ const ICON_SHAPES = {
     { tag: "path", attrs: { d: "M19 6.5a8 8 0 0 1 0 11" } },
   ],
   spark: [{ tag: "path", attrs: { d: "M13 2 4 14h7l-1 8 9-12h-7l1-8Z" } }],
+  rocket: [
+    { tag: "path", attrs: { d: "M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z" } },
+    { tag: "path", attrs: { d: "m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z" } },
+    { tag: "path", attrs: { d: "M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" } },
+    { tag: "path", attrs: { d: "M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" } },
+  ],
+  award: [
+    { tag: "circle", attrs: { cx: "12", cy: "8", r: "6" } },
+    { tag: "path", attrs: { d: "M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" } },
+  ],
+  briefcase: [
+    { tag: "rect", attrs: { x: "2", y: "7", width: "20", height: "14", rx: "2" } },
+    { tag: "path", attrs: { d: "M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" } },
+    { tag: "path", attrs: { d: "M2 13h20" } },
+  ],
+  certificate: [
+    { tag: "path", attrs: { d: "M22 10v6M2 10l10-5 10 5-10 5z" } },
+    { tag: "path", attrs: { d: "M6 12v5c3 3 9 3 12 0v-5" } },
+  ],
+  community: [
+    { tag: "path", attrs: { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" } },
+    { tag: "circle", attrs: { cx: "9", cy: "7", r: "4" } },
+    { tag: "path", attrs: { d: "M22 21v-2a4 4 0 0 0-3-3.87" } },
+    { tag: "path", attrs: { d: "M16 3.13a4 4 0 0 1 0 7.75" } },
+  ],
   arrow: [
     { tag: "path", attrs: { d: "M5 12h14" } },
     { tag: "path", attrs: { d: "m13 6 6 6-6 6" } },
+  ],
+  external: [
+    { tag: "path", attrs: { d: "M15 3h6v6" } },
+    { tag: "path", attrs: { d: "M10 14 21 3" } },
+    { tag: "path", attrs: { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" } },
   ],
   plus: [
     { tag: "path", attrs: { d: "M12 5v14" } },
@@ -34,7 +65,7 @@ const ICON_SHAPES = {
 };
 
 /**
- * Construye un ícono SVG usando DOM seguro (sin innerHTML).
+ * Construye un ícono SVG usando APIs seguras del DOM.
  * @param {string} iconName
  * @param {{ strokeWidth?: string, width?: string, height?: string }} [options]
  * @returns {SVGSVGElement}
@@ -65,7 +96,7 @@ function createSvgIcon(iconName, options = {}) {
 }
 
 /**
- * Renderiza las tarjetas reutilizables de servicios sin usar innerHTML.
+ * Renderiza las tarjetas reutilizables de servicios con precios «desde».
  */
 export function renderServices() {
   const container = document.getElementById("services-grid");
@@ -97,6 +128,19 @@ export function renderServices() {
     title.id = titleId;
     title.textContent = service.title;
 
+    const priceBox = document.createElement("div");
+    priceBox.className = "service-card__price";
+
+    const priceVal = document.createElement("span");
+    priceVal.className = "service-card__price-value";
+    priceVal.textContent = service.priceFrom;
+
+    const priceNote = document.createElement("span");
+    priceNote.className = "service-card__price-note";
+    priceNote.textContent = service.priceNote;
+
+    priceBox.append(priceVal, priceNote);
+
     const description = document.createElement("p");
     description.className = "service-card__description";
     description.textContent = service.description;
@@ -124,7 +168,7 @@ export function renderServices() {
     ctaLink.append(ctaText, createSvgIcon("arrow", { strokeWidth: "2" }));
 
     footer.appendChild(ctaLink);
-    card.append(top, title, description, featuresList, footer);
+    card.append(top, title, priceBox, description, featuresList, footer);
     fragment.appendChild(card);
   });
 
@@ -132,7 +176,175 @@ export function renderServices() {
 }
 
 /**
- * Renderiza los pasos ordenados del Proceso de Trabajo sin usar innerHTML.
+ * Renderiza los 3 proyectos reales del portafolio y la franja de marcas acompañadas.
+ */
+export function renderPortfolio() {
+  const container = document.getElementById("portfolio-grid");
+  if (container) {
+    const fragment = document.createDocumentFragment();
+
+    PORTFOLIO_PROJECTS.forEach((project) => {
+      const card = document.createElement("article");
+      card.className = "project-card";
+      const titleId = `project-title-${project.id}`;
+      card.setAttribute("aria-labelledby", titleId);
+
+      // Cabecera visual de proyecto en producción
+      const preview = document.createElement("div");
+      preview.className = "project-card__preview";
+
+      const bar = document.createElement("div");
+      bar.className = "project-card__browser-bar";
+
+      const dots = document.createElement("span");
+      dots.className = "project-card__dots";
+      dots.setAttribute("aria-hidden", "true");
+      dots.append(
+        document.createElement("span"),
+        document.createElement("span"),
+        document.createElement("span")
+      );
+
+      const domain = document.createElement("span");
+      domain.className = "project-card__domain";
+      domain.textContent = project.domainLabel;
+
+      bar.append(dots, domain);
+
+      const previewMeta = document.createElement("div");
+      previewMeta.className = "project-card__preview-meta";
+
+      const badge = document.createElement("span");
+      badge.className = "project-card__badge";
+      badge.textContent = project.badge;
+
+      const livePill = document.createElement("span");
+      livePill.className = "project-card__live-pill";
+      livePill.textContent = "En producción";
+
+      previewMeta.append(badge, livePill);
+      preview.append(bar, previewMeta);
+
+      // Cuerpo de la tarjeta
+      const body = document.createElement("div");
+      body.className = "project-card__body";
+
+      const client = document.createElement("p");
+      client.className = "project-card__client";
+      client.textContent = project.client;
+
+      const title = document.createElement("h3");
+      title.className = "project-card__title";
+      title.id = titleId;
+      title.textContent = project.title;
+
+      const summary = document.createElement("p");
+      summary.className = "project-card__summary";
+      summary.textContent = project.summary;
+
+      const list = document.createElement("ul");
+      list.className = "project-card__highlights";
+      project.highlights.forEach((itemText) => {
+        const li = document.createElement("li");
+        li.textContent = itemText;
+        list.appendChild(li);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "project-card__actions";
+
+      if (isSafeHttpsUrl(project.liveUrl)) {
+        const liveBtn = document.createElement("a");
+        liveBtn.className = "btn btn--secondary btn--sm btn--full";
+        liveBtn.href = project.liveUrl;
+        liveBtn.target = "_blank";
+        liveBtn.rel = "noopener noreferrer";
+        liveBtn.setAttribute(
+          "aria-label",
+          `Ver proyecto ${project.title} en vivo (se abre en pestaña nueva)`
+        );
+
+        const liveText = document.createElement("span");
+        liveText.textContent = "Ver proyecto en vivo";
+        liveBtn.append(liveText, createSvgIcon("external", { strokeWidth: "2" }));
+        actions.appendChild(liveBtn);
+      }
+
+      const quoteBtn = document.createElement("a");
+      quoteBtn.className = "btn btn--ghost btn--sm btn--full";
+      quoteBtn.href = buildWhatsAppUrl(project.whatsappMessage);
+      quoteBtn.target = "_blank";
+      quoteBtn.rel = "noopener noreferrer";
+      quoteBtn.setAttribute(
+        "aria-label",
+        `Cotizar un proyecto similar a ${project.title} por WhatsApp`
+      );
+
+      const quoteText = document.createElement("span");
+      quoteText.textContent = "Cotizar algo similar";
+      quoteBtn.append(quoteText, createSvgIcon("arrow", { strokeWidth: "2" }));
+      actions.appendChild(quoteBtn);
+
+      body.append(client, title, summary, list, actions);
+      card.append(preview, body);
+      fragment.appendChild(card);
+    });
+
+    container.replaceChildren(fragment);
+  }
+
+  const brandsList = document.getElementById("regional-brands-list");
+  if (brandsList) {
+    const brandsFragment = document.createDocumentFragment();
+    REGIONAL_BRANDS.forEach((brand) => {
+      const li = document.createElement("li");
+      li.className = "brands-strip__item";
+      li.textContent = brand;
+      brandsFragment.appendChild(li);
+    });
+    brandsList.replaceChildren(brandsFragment);
+  }
+}
+
+/**
+ * Renderiza el bloque 2 de Nosotros: Trayectoria y logros destacados de Yanick Trinidad.
+ */
+export function renderAboutHighlights() {
+  const container = document.getElementById("about-achievements");
+  if (!container) return;
+
+  const fragment = document.createDocumentFragment();
+
+  ABOUT_HIGHLIGHTS.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "achievement-card";
+
+    const header = document.createElement("div");
+    header.className = "achievement-card__header";
+
+    const iconWrap = document.createElement("div");
+    iconWrap.className = "achievement-card__icon";
+    iconWrap.appendChild(createSvgIcon(item.icon));
+
+    const title = document.createElement("h3");
+    title.className = "achievement-card__title";
+    title.textContent = item.title;
+
+    header.append(iconWrap, title);
+
+    const desc = document.createElement("p");
+    desc.className = "achievement-card__description";
+    desc.textContent = item.description;
+
+    card.append(header, desc);
+    fragment.appendChild(card);
+  });
+
+  container.replaceChildren(fragment);
+}
+
+/**
+ * Renderiza los pasos ordenados del Proceso de Trabajo.
  */
 export function renderProcess() {
   const container = document.getElementById("process-list");
@@ -165,7 +377,7 @@ export function renderProcess() {
 }
 
 /**
- * Renderiza el acordeón interactivo y accesible de Preguntas Frecuentes sin innerHTML.
+ * Renderiza el acordeón interactivo y accesible de Preguntas Frecuentes.
  */
 export function renderFaq() {
   const container = document.getElementById("faq-list");
